@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Elementos do Outro Lado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0d0d0f;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #16161a;
+      border: 2px solid #2a2a35;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffffff;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    p {
+      margin-bottom: 25px;
+      color: #a0a0b0;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      background-color: #2b2b38;
+      color: #fff;
+      border: 1px solid #444458;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #3b3b4f;
+      border-color: #666688;
+    }
+
+    .btn-exit {
+      background-color: #3a1c1c;
+      border-color: #5a2828;
+    }
+
+    .btn-exit:hover {
+      background-color: #522424;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question-header {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 25px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      background-color: #20202b;
+    }
+
+    .option-btn:hover {
+      background-color: #2d2d3d;
+    }
+
+    .error-screen h2 {
+      color: #ff4d4d;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .win-screen h2 {
+      color: #4dfa7c;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Tela Inicial -->
+    <div id="start-screen">
+      <h1>Quiz: Elementos do Outro Lado</h1>
+      <p>Teste seus conhecimentos sobre os 5 elementos de Ordem Paranormal. São 10 perguntas do nível fácil ao difícil. Um erro e você precisará recomeçar do zero.</p>
+      <div class="btn-group">
+        <button onclick="startGame()">Começar</button>
+        <button class="btn-exit" onclick="exitGame()">Sair</button>
+      </div>
+    </div>
+
+    <!-- Tela do Quiz -->
+    <div id="quiz-screen" class="hidden">
+      <div class="question-header" id="question-number">Pergunta 1 de 10</div>
+      <div class="question-text" id="question-text">Texto da pergunta</div>
+      <div class="options-grid" id="options-container">
+        <!-- Botões das 5 opções serão inseridos via JS -->
+      </div>
+    </div>
+
+    <!-- Tela de Game Over -->
+    <div id="error-screen" class="hidden class-error">
+      <h2 style="color: #ff4d4d;">Errou, recomece!</h2>
+      <p id="error-message">Você errou a resposta e perdeu a conexão com a Ordem.</p>
+      <button onclick="restartGame()">Recomeçar Quiz</button>
+    </div>
+
+    <!-- Tela de Vitória -->
+    <div id="win-screen" class="hidden">
+      <h2 style="color: #4dfa7c;">Parabéns, Agente!</h2>
+      <p>Você respondeu todas as 10 perguntas corretamente e dominou o conhecimento sobre os elementos do Outro Lado.</p>
+      <button onclick="restartGame()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "1. (Fácil) Qual elemento representa o sentimento, a dor, a paixão e a obsessão?",
+        answer: "Sangue"
+      },
+      {
+        question: "2. (Fácil) Qual elemento rege a razão, a lógica, a mente e o conhecimento?",
+        answer: "Conhecimento"
+      },
+      {
+        question: "3. (Fácil) Qual elemento está ligado ao caos, à eletricidade, ao fogo e ao imprevisível?",
+        answer: "Energia"
+      },
+      {
+        question: "4. (Fácil) Qual elemento rege a passagem do tempo, a decadência e o lodo?",
+        answer: "Morte"
+      },
+      {
+        question: "5. (Médio) Qual é o quinto elemento neutro que serve de combustível para as manifestações e conecta o mundo real ao Outro Lado?",
+        answer: "Medo"
+      },
+      {
+        question: "6. (Médio) No ciclo de vantagens, qual elemento oprime (tem vantagem contra) a Energia?",
+        answer: "Conhecimento"
+      },
+      {
+        question: "7. (Médio) Qual elemento é oprimido (possui fraqueza) pelo Sangue?",
+        answer: "Conhecimento"
+      },
+      {
+        question: "8. (Difícil) Qual elemento não possui fraquezas nem vantagens dentro do ciclo principal?",
+        answer: "Medo"
+      },
+      {
+        question: "9. (Difícil) No ciclo de elementos, qual é a fraqueza direta do elemento Morte?",
+        answer: "Energia"
+      },
+      {
+        question: "10. (Muito Difícil) Qual elemento oprime diretamente o Sangue no ciclo paranormal?",
+        answer: "Morte"
+      }
+    ];
+
+    const elementsList = ["Sangue", "Morte", "Conhecimento", "Energia", "Medo"];
+
+    let currentQuestionIndex = 0;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const errorScreen = document.getElementById("error-screen");
+    const winScreen = document.getElementById("win-screen");
+
+    const questionNumberEl = document.getElementById("question-number");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+
+    function startGame() {
+      currentQuestionIndex = 0;
+      startScreen.classList.add("hidden");
+      errorScreen.classList.add("hidden");
+      winScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      loadQuestion();
+    }
+
+    function exitGame() {
+      alert("Você saiu do jogo.");
+      window.location.reload();
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestionIndex];
+      questionNumberEl.textContent = `Pergunta ${currentQuestionIndex + 1} de ${questions.length}`;
+      questionTextEl.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+
+      elementsList.forEach(element => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = element;
+        btn.onclick = () => selectAnswer(element);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedElement) {
+      const correctAnswer = questions[currentQuestionIndex].answer;
+
+      if (selectedElement === correctAnswer) {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          loadQuestion();
+        } else {
+          showWin();
+        }
+      } else {
+        showError();
+      }
+    }
+
+    function showError() {
+      quizScreen.classList.add("hidden");
+      errorScreen.classList.remove("hidden");
+    }
+
+    function showWin() {
+      quizScreen.classList.add("hidden");
+      winScreen.classList.remove("hidden");
+    }
+
+    function restartGame() {
+      startGame();
+    }
+  </script>
+</body>
+</html>
